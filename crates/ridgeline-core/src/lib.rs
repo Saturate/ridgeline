@@ -121,11 +121,11 @@ pub async fn enrich_build_status(
     for (i, pr) in prs.iter_mut().enumerate() {
         let commit_id = pr.source_commit_id.clone().unwrap_or_default();
 
-        if let Some(cached) = cache.get(&pr.id.to_string()) {
-            if cached.source_commit_id == commit_id {
-                pr.build_status = Some(cached.status.clone());
-                continue;
-            }
+        if let Some(cached) = cache.get(&pr.id.to_string())
+            && cached.source_commit_id == commit_id
+        {
+            pr.build_status = Some(cached.status.clone());
+            continue;
         }
 
         if let Some((provider, _)) = providers.iter().find(|(p, _)| p.name() == pr.id.provider) {

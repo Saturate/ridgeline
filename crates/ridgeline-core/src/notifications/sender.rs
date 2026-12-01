@@ -14,11 +14,11 @@ pub fn send_with_url(title: &str, body: &str, url: &str) {
             .message(&body)
             .main_button(MainButton::SingleAction("View PR"));
 
-        match n.send() {
-            Ok(NotificationResponse::Click | NotificationResponse::ActionButton(_)) => {
-                let _ = open::that(&url);
-            }
-            _ => {}
+        if matches!(
+            n.send(),
+            Ok(NotificationResponse::Click | NotificationResponse::ActionButton(_))
+        ) {
+            let _ = open::that(&url);
         }
     });
 }

@@ -85,15 +85,15 @@ impl RidgelineMcp {
                 params
                     .provider
                     .as_ref()
-                    .map_or(true, |name| p.name().eq_ignore_ascii_case(name))
+                    .is_none_or(|name| p.name().eq_ignore_ascii_case(name))
             })
             .cloned()
             .collect();
 
-        if providers_to_poll.is_empty() {
-            if let Some(name) = &params.provider {
-                return Err(format!("provider '{}' not found", name));
-            }
+        if providers_to_poll.is_empty()
+            && let Some(name) = &params.provider
+        {
+            return Err(format!("provider '{}' not found", name));
         }
 
         let poller = Poller::new(providers_to_poll);
@@ -146,7 +146,7 @@ impl RidgelineMcp {
     }
 }
 
-#[tool_handler]
+#[tool_handler(router = self.tool_router)]
 impl ServerHandler for RidgelineMcp {
     fn get_info(&self) -> ServerInfo {
         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())

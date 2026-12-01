@@ -20,12 +20,12 @@ fn open() -> Option<File> {
     #[cfg(unix)]
     {
         use std::os::unix::fs::OpenOptionsExt as _;
-        return OpenOptions::new()
+        OpenOptions::new()
             .create(true)
             .append(true)
             .mode(0o600)
             .open(&path)
-            .ok();
+            .ok()
     }
     #[cfg(not(unix))]
     {

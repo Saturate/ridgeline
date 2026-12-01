@@ -107,14 +107,12 @@ pub fn passes(filter: &TabFilter, pr: &PullRequest, me: Option<&str>, now: DateT
         .as_deref()
         .map(str::trim)
         .filter(|p| !p.is_empty())
-    {
-        if !pr
+        && !pr
             .target_branch
             .to_lowercase()
             .starts_with(&prefix.to_lowercase())
-        {
-            return false;
-        }
+    {
+        return false;
     }
 
     true
