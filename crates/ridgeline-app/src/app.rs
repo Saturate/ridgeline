@@ -146,6 +146,13 @@ impl Ridgeline {
             detail_task: None,
         };
 
+        // Shortcuts are dispatched along the focus path, so until something
+        // holds focus inside this view, Cmd-R and friends go nowhere. Buttons
+        // take focus when clicked, and one that then leaves the tree (a PR
+        // dropping off after a poll) leaves nothing focused, so take it back.
+        this.focus.focus(window, cx);
+        cx.on_focus_lost(window, |this, window, cx| this.focus.focus(window, cx))
+            .detach();
         this.start_init(false, cx);
         this
     }
