@@ -80,13 +80,14 @@ impl Ridgeline {
     pub fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         let search = cx.new(|cx| InputState::new(window, cx).placeholder("Filter PRs..."));
 
-        let _ = cx.subscribe_in(&search, window, |this, _, ev: &InputEvent, _window, cx| {
+        // Dropping a Subscription unsubscribes, so it has to be detached.
+        cx.subscribe_in(&search, window, |this, _, ev: &InputEvent, _window, cx| {
             if matches!(ev, InputEvent::Change) {
-                // Read text from the search entity next render
                 this.search_text = this.search.read(cx).value().to_string();
                 cx.notify();
             }
-        });
+        })
+        .detach();
 
         let config = ridgeline_core::config::loader::load_config().unwrap_or_else(|_| Config {
             general: Default::default(),
