@@ -25,6 +25,7 @@ use ridgeline_core::providers::traits::PrProvider;
 use crate::pr_row::parse_hex_color;
 use crate::settings::{Appearance, Settings};
 
+mod mcp;
 mod tabs;
 use crate::theme::InstalledThemes;
 use tabs::PendingTabEdit;
@@ -1095,6 +1096,7 @@ impl Render for SettingsWindow {
             self.general_page(),
             self.notifications_page(),
             self.appearance_page(cx),
+            mcp::mcp_page(),
         ];
 
         v_flex()
