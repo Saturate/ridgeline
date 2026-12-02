@@ -82,12 +82,12 @@ impl Settings {
         let Ok(json) = serde_json::to_vec_pretty(self) else {
             return;
         };
-        if let Some(dir) = path.parent() {
-            if std::fs::create_dir_all(dir).is_ok() {
-                let tmp = path.with_extension("json.tmp");
-                if std::fs::write(&tmp, json).is_ok() {
-                    let _ = std::fs::rename(tmp, path);
-                }
+        if let Some(dir) = path.parent()
+            && std::fs::create_dir_all(dir).is_ok()
+        {
+            let tmp = path.with_extension("json.tmp");
+            if std::fs::write(&tmp, json).is_ok() {
+                let _ = std::fs::rename(tmp, path);
             }
         }
     }

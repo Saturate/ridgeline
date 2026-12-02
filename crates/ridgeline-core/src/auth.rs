@@ -230,10 +230,10 @@ impl DeviceCodeCredential {
     async fn refresh_if_needed(&self) -> Result<String, ProviderError> {
         {
             let cache = self.token.read().await;
-            if let Some(ref tc) = *cache {
-                if std::time::Instant::now() < tc.expires_at {
-                    return Ok(tc.access_token.clone());
-                }
+            if let Some(ref tc) = *cache
+                && std::time::Instant::now() < tc.expires_at
+            {
+                return Ok(tc.access_token.clone());
             }
         }
 

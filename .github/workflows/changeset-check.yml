@@ -17,5 +17,5 @@ jobs:
           fetch-depth: 0
       - uses: saturate/changesetter/actions/check@v1
         with:
-          version: "0.5.2"
+          version: "0.10.0"
           comment: true

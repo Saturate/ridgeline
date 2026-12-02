@@ -167,11 +167,11 @@ impl SettingsWindow {
         cx: &mut Context<Self>,
     ) {
         let existing = editing_idx.and_then(|idx| {
-            cx.try_global::<AppConfig>()
-                .and_then(|c| match c.0.providers.get(idx) {
-                    Some(ProviderConfig::AzureDevOps(ado)) => Some(ado.clone()),
-                    None => None,
-                })
+            cx.try_global::<AppConfig>().and_then(|c| {
+                c.0.providers
+                    .get(idx)
+                    .map(|ProviderConfig::AzureDevOps(ado)| ado.clone())
+            })
         });
 
         let (name, url, color, auth) = match &existing {
@@ -1072,7 +1072,7 @@ fn test_connection(ado: &AzureDevOpsConfig, cx: &mut App) {
         })
         .await;
 
-        let _ = cx.update(|cx| {
+        cx.update(|cx| {
             let msg = match result {
                 Ok(user) => format!("Connected as {user}"),
                 Err(e) => format!("Error: {e}"),

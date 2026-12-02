@@ -281,10 +281,10 @@ impl TabMoreInputs {
             return false;
         };
         // "Older than 10, up to 5" can never match anything.
-        if let (Some(min), Some(max)) = (min, max) {
-            if min > max {
-                return false;
-            }
+        if let (Some(min), Some(max)) = (min, max)
+            && min > max
+        {
+            return false;
         }
         // Lists are shown joined with ", ". Only re-split a field the user
         // edited: a pattern written in config.toml can contain a comma

@@ -527,15 +527,14 @@ impl Ridgeline {
         _window: &mut Window,
         _cx: &mut Context<Self>,
     ) {
-        if let Some(pr_id) = &self.selected_pr {
-            if let Some((provider, _)) = self
+        if let Some(pr_id) = &self.selected_pr
+            && let Some((provider, _)) = self
                 .providers
                 .iter()
                 .find(|(p, _)| p.name() == pr_id.provider)
-            {
-                let url = provider.web_url(pr_id);
-                let _ = open::that(&url);
-            }
+        {
+            let url = provider.web_url(pr_id);
+            let _ = open::that(&url);
         }
     }
 
@@ -695,10 +694,10 @@ impl Ridgeline {
                 if !ridgeline_core::filters::passes(filter, pr, me, now) {
                     return false;
                 }
-                if let Some(max) = tab.filter.max_reviewers {
-                    if pr.reviewers.len() as u32 > max {
-                        return false;
-                    }
+                if let Some(max) = tab.filter.max_reviewers
+                    && pr.reviewers.len() as u32 > max
+                {
+                    return false;
                 }
                 if let Some(ref drafts) = tab.filter.drafts {
                     match drafts {
@@ -719,14 +718,13 @@ impl Ridgeline {
                         return false;
                     }
                 }
-                if let Some(ref prefix) = tab.filter.branch_prefix {
-                    if !pr
+                if let Some(ref prefix) = tab.filter.branch_prefix
+                    && !pr
                         .source_branch
                         .to_lowercase()
                         .starts_with(&prefix.to_lowercase())
-                    {
-                        return false;
-                    }
+                {
+                    return false;
                 }
                 if apply_search && !self.search_text.is_empty() {
                     let q = self.search_text.trim().to_lowercase();
@@ -788,10 +786,8 @@ impl Ridgeline {
         let has_detail = self.selected_pr.is_some();
         let mut row = h_flex().flex_1().min_h_0().child(self.render_pr_list(cx));
 
-        if has_detail {
-            if let Some(panel) = self.render_detail_panel(cx) {
-                row = row.child(panel);
-            }
+        if has_detail && let Some(panel) = self.render_detail_panel(cx) {
+            row = row.child(panel);
         }
         row
     }
@@ -1291,7 +1287,6 @@ impl Ridgeline {
     }
 
     fn render_detail_panel(&self, cx: &mut Context<Self>) -> Option<impl IntoElement> {
-        let theme = cx.theme();
         let pr_id = self.selected_pr.as_ref()?;
         let pr = self
             .reviewing

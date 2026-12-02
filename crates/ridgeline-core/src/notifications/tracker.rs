@@ -31,6 +31,8 @@ pub struct ChangeTracker {
 }
 
 impl ChangeTracker {
+    // Not Default: this reads saved state from disk.
+    #[allow(clippy::new_without_default)]
     pub fn new() -> Self {
         let state_path =
             dirs::config_dir().map(|d| d.join("ridgeline").join(".tracker_state.json"));
@@ -42,25 +44,24 @@ impl ChangeTracker {
             state_path: state_path.clone(),
         };
 
-        if let Some(path) = &state_path {
-            if let Ok(data) = fs::read_to_string(path) {
-                if let Ok(state) = serde_json::from_str::<TrackerState>(&data) {
-                    tracker.known_prs = state.known_prs;
-                    tracker.pr_meta = state.pr_meta;
-                    tracker.vote_states = state
-                        .vote_states
-                        .into_iter()
-                        .map(|(k, v)| {
-                            (
-                                k,
-                                v.into_iter()
-                                    .map(|(name, vote_str)| (name, deserialize_vote(&vote_str)))
-                                    .collect(),
-                            )
-                        })
-                        .collect();
-                }
-            }
+        if let Some(path) = &state_path
+            && let Ok(data) = fs::read_to_string(path)
+            && let Ok(state) = serde_json::from_str::<TrackerState>(&data)
+        {
+            tracker.known_prs = state.known_prs;
+            tracker.pr_meta = state.pr_meta;
+            tracker.vote_states = state
+                .vote_states
+                .into_iter()
+                .map(|(k, v)| {
+                    (
+                        k,
+                        v.into_iter()
+                            .map(|(name, vote_str)| (name, deserialize_vote(&vote_str)))
+                            .collect(),
+                    )
+                })
+                .collect();
         }
 
         tracker

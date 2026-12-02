@@ -93,7 +93,7 @@ impl AzureDevOpsClient {
         let path = format!("/_apis/projects?{API_VERSION}&$top=1000&stateFilter=wellFormed");
         let response: ListResponse<AdoProject> = self.get(&path).await?;
         let mut names: Vec<String> = response.value.into_iter().map(|p| p.name).collect();
-        names.sort_by(|a, b| a.to_lowercase().cmp(&b.to_lowercase()));
+        names.sort_by_key(|a| a.to_lowercase());
         Ok(names)
     }
 

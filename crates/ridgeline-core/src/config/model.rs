@@ -49,18 +49,13 @@ impl Default for GeneralConfig {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "lowercase")]
 pub enum ProviderIndicator {
     Off,
+    #[default]
     Border,
     Badge,
-}
-
-impl Default for ProviderIndicator {
-    fn default() -> Self {
-        Self::Border
-    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -196,31 +191,21 @@ pub struct TabConfig {
     pub filter: TabFilter,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "lowercase")]
 pub enum TabSource {
+    #[default]
     Reviewing,
     Authored,
     All,
 }
 
-impl Default for TabSource {
-    fn default() -> Self {
-        Self::Reviewing
-    }
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "lowercase")]
 pub enum TabDisplay {
+    #[default]
     Reviewing,
     Authored,
-}
-
-impl Default for TabDisplay {
-    fn default() -> Self {
-        Self::Reviewing
-    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
